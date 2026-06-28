@@ -143,49 +143,5 @@ npm run dev         # runs both concurrently
 
 ---
 
-## Deployment
 
-### Backend → Render (free)
-1. Push code to GitHub
-2. Go to [render.com](https://render.com) → New Web Service
-3. Connect your GitHub repo
-4. Settings:
-   - Root directory: `backend`
-   - Build command: `npm install`
-   - Start command: `npm start`
-5. Add environment variables:
-   - `MONGODB_URI` — your Atlas connection string
-   - `FRONTEND_URL` — your Vercel frontend URL (after step below)
-   - `NODE_ENV` — `production`
-6. Deploy → copy the service URL
 
-### Frontend → Vercel (free)
-1. Go to [vercel.com](https://vercel.com) → New Project
-2. Import your GitHub repo
-3. Settings:
-   - Root directory: `frontend`
-   - Framework: Create React App
-4. Add environment variable:
-   - `REACT_APP_API_URL` — your Render backend URL + `/api`
-     (e.g. `https://taskflow-api.onrender.com/api`)
-5. Deploy
-
-### MongoDB Atlas (free)
-1. [mongodb.com/atlas](https://www.mongodb.com/atlas) → Create free cluster
-2. Create a database user
-3. Whitelist `0.0.0.0/0` (all IPs) for Render
-4. Get connection string → paste into Render env vars
-
----
-
-## Tech Stack
-
-| Layer     | Technology                          |
-|-----------|-------------------------------------|
-| Frontend  | React 18, Context API, Axios        |
-| Backend   | Node.js, Express.js                 |
-| Database  | MongoDB Atlas, Mongoose             |
-| Validation| express-validator (server) + custom (client) |
-| Notifications | react-hot-toast               |
-| Deploy BE | Render                              |
-| Deploy FE | Vercel                              |
